@@ -143,22 +143,25 @@ export function renderCompositionToCanvas(
     ctx.fillRect(0, 0, targetWidth, targetHeight);
   }
   if (composition.canvas.texture === 'grain') {
-    ctx.fillStyle = 'rgba(52, 44, 48, 0.035)';
-    for (let y = 0; y < targetHeight; y += 6) {
-      for (let x = (y % 12 === 0 ? 0 : 3); x < targetWidth; x += 6) {
-        ctx.fillRect(x, y, 2, 2);
+    const step = Math.max(4, Math.round(5 * Math.min(scaleX, scaleY)));
+    const dot = Math.max(1.5, Math.round(2 * Math.min(scaleX, scaleY)));
+    ctx.fillStyle = 'rgba(52, 44, 48, 0.08)';
+    for (let y = 0; y < targetHeight; y += step) {
+      for (let x = ((y / step) % 2 === 0 ? 0 : Math.floor(step / 2)); x < targetWidth; x += step) {
+        ctx.fillRect(x, y, dot, dot);
       }
     }
   } else if (composition.canvas.texture === 'linen') {
-    ctx.strokeStyle = 'rgba(52, 44, 48, 0.04)';
-    ctx.lineWidth = 1;
-    for (let y = 0; y < targetHeight; y += 8) {
+    const step = Math.max(6, Math.round(8 * Math.min(scaleX, scaleY)));
+    ctx.strokeStyle = 'rgba(52, 44, 48, 0.085)';
+    ctx.lineWidth = Math.max(1, Math.min(scaleX, scaleY));
+    for (let y = 0; y < targetHeight; y += step) {
       ctx.beginPath();
       ctx.moveTo(0, y);
       ctx.lineTo(targetWidth, y);
       ctx.stroke();
     }
-    for (let x = 0; x < targetWidth; x += 8) {
+    for (let x = 0; x < targetWidth; x += step) {
       ctx.beginPath();
       ctx.moveTo(x, 0);
       ctx.lineTo(x, targetHeight);

@@ -429,9 +429,8 @@ export function Booth() {
                 <div className="absolute inset-0 flex items-center justify-center bg-night-900/20 pointer-events-none">
                   <span
                     key={booth.countdownValue}
-                    className={`font-display text-[7rem] sm:text-[9rem] text-ivory-50 drop-shadow-lg ${
-                      reducedMotion ? '' : 'animate-pulse'
-                    }`}
+                    className={`font-display text-[7rem] sm:text-[9rem] text-ivory-50 drop-shadow-lg ${reducedMotion ? '' : 'animate-pulse'
+                      }`}
                   >
                     {booth.countdownValue}
                   </span>
@@ -469,11 +468,10 @@ export function Booth() {
                     key={sec}
                     type="button"
                     onClick={() => settings.update({ timerSeconds: sec })}
-                    className={`px-3 py-1.5 rounded-full text-[0.75rem] font-mono cursor-pointer transition-colors ${
-                      settings.timerSeconds === sec
-                        ? 'bg-rose-700 text-white'
-                        : 'text-ivory-100/70 hover:text-white'
-                    }`}
+                    className={`px-3 py-1.5 rounded-full text-[0.75rem] font-mono cursor-pointer transition-colors ${settings.timerSeconds === sec
+                      ? 'bg-rose-700 text-white'
+                      : 'text-ivory-100/70 hover:text-white'
+                      }`}
                   >
                     {sec === 0 ? 'OFF' : `${sec}s`}
                   </button>
@@ -504,9 +502,8 @@ export function Booth() {
                     onClick={() => setUseTorch((v) => !v)}
                     aria-label="Toggle camera light"
                     aria-pressed={useTorch}
-                    className={`p-3 rounded-full cursor-pointer ${
-                      useTorch ? 'bg-rose-700 text-white' : 'bg-night-800 text-ivory-100'
-                    }`}
+                    className={`p-3 rounded-full cursor-pointer ${useTorch ? 'bg-rose-700 text-white' : 'bg-night-800 text-ivory-100'
+                      }`}
                   >
                     <Zap className="w-4 h-4" />
                   </button>
@@ -529,11 +526,10 @@ export function Booth() {
                 return (
                   <div
                     key={idx}
-                    className={`w-14 h-16 rounded-xl overflow-hidden border flex items-center justify-center ${
-                      shot
-                        ? 'border-rose-400 bg-night-800'
-                        : 'border-white/15 bg-night-800/50 text-ivory-100/40'
-                    }`}
+                    className={`w-14 h-16 rounded-xl overflow-hidden border flex items-center justify-center ${shot
+                      ? 'border-rose-400 bg-night-800'
+                      : 'border-white/15 bg-night-800/50 text-ivory-100/40'
+                      }`}
                   >
                     {shot ? (
                       <img

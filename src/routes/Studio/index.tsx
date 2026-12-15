@@ -201,7 +201,7 @@ export function Studio() {
       } catch {
         // Ignore
       }
-      saveCompositionWithPhotos(composition, 'draft', photoList, thumbBlob).catch(() => {});
+      saveCompositionWithPhotos(composition, 'draft', photoList, thumbBlob).catch(() => { });
     }, 600);
     return () => window.clearTimeout(timer);
   }, [composition, store.photos, template]);
@@ -571,9 +571,8 @@ export function Studio() {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`w-14 py-2.5 rounded-2xl flex flex-col items-center gap-1 text-[0.6875rem] font-medium cursor-pointer transition-colors ${
-                  active ? 'bg-blush-200 text-rose-900' : 'text-cocoa-700 hover:bg-cream-200/70'
-                }`}
+                className={`w-14 py-2.5 rounded-2xl flex flex-col items-center gap-1 text-[0.6875rem] font-medium cursor-pointer transition-colors ${active ? 'bg-blush-200 text-rose-900' : 'text-cocoa-700 hover:bg-cream-200/70'
+                  }`}
               >
                 <Icon className="w-5 h-5" strokeWidth={1.5} />
                 {tab.label}
@@ -714,9 +713,8 @@ export function Studio() {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`px-3 py-2 rounded-full flex items-center gap-1.5 text-[0.75rem] font-medium shrink-0 cursor-pointer ${
-                  active ? 'bg-rose-700 text-white' : 'bg-cream-200/70 text-cocoa-700'
-                }`}
+                className={`px-3 py-2 rounded-full flex items-center gap-1.5 text-[0.75rem] font-medium shrink-0 cursor-pointer ${active ? 'bg-rose-700 text-white' : 'bg-cream-200/70 text-cocoa-700'
+                  }`}
               >
                 <Icon className="w-4 h-4" />
                 {tab.label}
@@ -942,11 +940,10 @@ export function Studio() {
                       onClick={() =>
                         store.updateComposition((prev) => applyTemplateToComposition(prev, tpl))
                       }
-                      className={`p-2.5 rounded-2xl border text-left cursor-pointer transition-all ${
-                        active
-                          ? 'bg-blush-200 border-rose-700 text-rose-900'
-                          : 'bg-ivory-50 border-sand-300 text-cocoa-900 hover:bg-cream-200'
-                      }`}
+                      className={`p-2.5 rounded-2xl border text-left cursor-pointer transition-all ${active
+                        ? 'bg-blush-200 border-rose-700 text-rose-900'
+                        : 'bg-ivory-50 border-sand-300 text-cocoa-900 hover:bg-cream-200'
+                        }`}
                     >
                       <div className="h-16 rounded-xl bg-white/80 border border-sand-300/60 mb-2 flex items-center justify-center p-1.5">
                         <svg
@@ -1005,29 +1002,28 @@ export function Studio() {
                           background:
                             mode === 'solid'
                               ? {
-                                  type: 'solid',
-                                  color:
-                                    prev.canvas.background.type === 'solid'
-                                      ? prev.canvas.background.color
-                                      : prev.canvas.background.from,
-                                }
+                                type: 'solid',
+                                color:
+                                  prev.canvas.background.type === 'solid'
+                                    ? prev.canvas.background.color
+                                    : prev.canvas.background.from,
+                              }
                               : {
-                                  type: 'gradient',
-                                  from:
-                                    prev.canvas.background.type === 'solid'
-                                      ? prev.canvas.background.color
-                                      : prev.canvas.background.from,
-                                  to: '#E8C9CB',
-                                  angle: 160,
-                                },
+                                type: 'gradient',
+                                from:
+                                  prev.canvas.background.type === 'solid'
+                                    ? prev.canvas.background.color
+                                    : prev.canvas.background.from,
+                                to: '#E8C9CB',
+                                angle: 160,
+                              },
                         },
                       }))
                     }
-                    className={`flex-1 py-1.5 rounded-full text-[0.75rem] font-medium capitalize cursor-pointer ${
-                      composition.canvas.background.type === mode
-                        ? 'bg-white text-cocoa-900 shadow-xs'
-                        : 'text-cocoa-700'
-                    }`}
+                    className={`flex-1 py-1.5 rounded-full text-[0.75rem] font-medium capitalize cursor-pointer ${composition.canvas.background.type === mode
+                      ? 'bg-white text-cocoa-900 shadow-xs'
+                      : 'text-cocoa-700'
+                      }`}
                   >
                     {mode}
                   </button>
@@ -1151,11 +1147,10 @@ export function Studio() {
                           canvas: { ...prev.canvas, texture: tex },
                         }))
                       }
-                      className={`flex-1 py-1.5 rounded-full text-[0.75rem] font-medium capitalize cursor-pointer ${
-                        composition.canvas.texture === tex
-                          ? 'bg-white text-cocoa-900 shadow-xs'
-                          : 'text-cocoa-700'
-                      }`}
+                      className={`flex-1 py-1.5 rounded-full text-[0.75rem] font-medium capitalize cursor-pointer ${composition.canvas.texture === tex
+                        ? 'bg-white text-cocoa-900 shadow-xs'
+                        : 'text-cocoa-700'
+                        }`}
                     >
                       {tex}
                     </button>
@@ -1398,16 +1393,46 @@ export function Studio() {
                                 : l,
                             )
                           }
-                          className={`flex-1 py-1 rounded-full text-[0.7rem] font-medium capitalize cursor-pointer ${
-                            (selectedLayer.style.badge ?? 'none') === badge
-                              ? 'bg-rose-700 text-white'
-                              : 'text-cocoa-700'
-                          }`}
+                          className={`flex-1 py-1 rounded-full text-[0.7rem] font-medium capitalize cursor-pointer ${(selectedLayer.style.badge ?? 'none') === badge
+                            ? 'bg-rose-700 text-white'
+                            : 'text-cocoa-700'
+                            }`}
                         >
                           {badge}
                         </button>
                       ))}
                     </div>
+                  )}
+
+                  {(selectedLayer.type === 'text' || selectedLayer.type === 'date') && (
+                    <Slider
+                      label="Text size"
+                      value={selectedLayer.style.size}
+                      defaultValue={48}
+                      min={16}
+                      max={120}
+                      onChange={(v) =>
+                        store.updateLayer(
+                          selectedLayer.id,
+                          (l) =>
+                            l.type === 'text' || l.type === 'date'
+                              ? { ...l, style: { ...l.style, size: v } }
+                              : l,
+                          true,
+                        )
+                      }
+                      onCommit={(v) =>
+                        store.updateLayer(
+                          selectedLayer.id,
+                          (l) =>
+                            l.type === 'text' || l.type === 'date'
+                              ? { ...l, style: { ...l.style, size: v } }
+                              : l,
+                          false,
+                        )
+                      }
+                      formatValue={(v) => `${v}px`}
+                    />
                   )}
 
                   {selectedLayer.type === 'sticker' && (
@@ -1478,11 +1503,10 @@ export function Studio() {
                   {composition.layers.map((layer) => (
                     <li
                       key={layer.id}
-                      className={`flex items-center justify-between px-3 py-2 rounded-xl border ${
-                        store.selectedLayerId === layer.id
-                          ? 'bg-blush-200 border-rose-700'
-                          : 'bg-ivory-50 border-sand-300'
-                      }`}
+                      className={`flex items-center justify-between px-3 py-2 rounded-xl border ${store.selectedLayerId === layer.id
+                        ? 'bg-blush-200 border-rose-700'
+                        : 'bg-ivory-50 border-sand-300'
+                        }`}
                     >
                       <button
                         type="button"
@@ -1547,11 +1571,10 @@ export function Studio() {
                   return (
                     <div
                       key={slot.slotId}
-                      className={`p-3 rounded-2xl border flex flex-col gap-2 ${
-                        store.selectedSlotId === slot.slotId
-                          ? 'bg-blush-200 border-rose-700'
-                          : 'bg-ivory-50 border-sand-300'
-                      }`}
+                      className={`p-3 rounded-2xl border flex flex-col gap-2 ${store.selectedSlotId === slot.slotId
+                        ? 'bg-blush-200 border-rose-700'
+                        : 'bg-ivory-50 border-sand-300'
+                        }`}
                     >
                       <div className="flex items-center justify-between">
                         <button

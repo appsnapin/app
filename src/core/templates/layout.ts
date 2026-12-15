@@ -14,7 +14,7 @@ export function scaleSlot(
   slot: TemplateSlot,
   scaleX: number,
   scaleY: number,
-  defaultRadius: number,
+  radiusOverride: number,
 ): ScaledSlot {
   return {
     id: slot.id,
@@ -22,7 +22,7 @@ export function scaleSlot(
     y: slot.y * scaleY,
     w: slot.w * scaleX,
     h: slot.h * scaleY,
-    radius: (slot.radius ?? defaultRadius) * Math.min(scaleX, scaleY),
+    radius: radiusOverride * Math.min(scaleX, scaleY),
     rotation: slot.rotation ?? 0,
   };
 }
