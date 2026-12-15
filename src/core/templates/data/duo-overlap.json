@@ -1,0 +1,103 @@
+{
+  "$schema": "https://try.snapin.fun/schemas/template.v1.json",
+  "schema": 1,
+  "id": "duo-overlap",
+  "name": "Duo Overlap",
+  "category": "duo",
+  "tags": [
+    "duo",
+    "scrapbook",
+    "2-shots"
+  ],
+  "canvas": {
+    "w": 1200,
+    "h": 1500,
+    "unit": "px",
+    "safeMargin": 32
+  },
+  "slots": [
+    {
+      "id": "s1",
+      "x": 80,
+      "y": 120,
+      "w": 680,
+      "h": 780,
+      "radius": 10,
+      "rotation": -3
+    },
+    {
+      "id": "s2",
+      "x": 440,
+      "y": 540,
+      "w": 680,
+      "h": 780,
+      "radius": 10,
+      "rotation": 3
+    }
+  ],
+  "background": {
+    "type": "solid",
+    "color": "#F1E8E1"
+  },
+  "decor": [
+    {
+      "type": "text",
+      "id": "footer",
+      "text": "{{date}} · SNAPIN",
+      "x": 600,
+      "y": 1430,
+      "font": "geist-mono",
+      "size": 30,
+      "color": "#7D6E75",
+      "align": "center",
+      "editable": true,
+      "letterSpacing": 2
+    }
+  ],
+  "controls": [
+    {
+      "key": "background.color",
+      "type": "color",
+      "label": "Paper",
+      "palette": [
+        "#FBF8F5",
+        "#E8C9CB",
+        "#F1E8E1",
+        "#342C30",
+        "#C88F98"
+      ]
+    },
+    {
+      "key": "canvas.border",
+      "type": "range",
+      "label": "Border",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "default": 24
+    },
+    {
+      "key": "decor.footer.text",
+      "type": "text",
+      "label": "Caption",
+      "maxLength": 32
+    }
+  ],
+  "constraints": {
+    "minShots": 2,
+    "maxShots": 2
+  },
+  "export": {
+    "presets": [
+      "feed-portrait",
+      "stories",
+      "square",
+      "original"
+    ]
+  },
+  "meta": {
+    "version": 1,
+    "author": "snapin",
+    "license": "proprietary"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "$schema": "https://try.snapin.fun/schemas/template.v1.json",
+  "schema": 1,
+  "id": "min-quad",
+  "name": "Minimal Quad",
+  "category": "minimal",
+  "tags": [
+    "minimal",
+    "4-shots"
+  ],
+  "canvas": {
+    "w": 1200,
+    "h": 1200,
+    "unit": "px",
+    "safeMargin": 24
+  },
+  "slots": [
+    {
+      "id": "s1",
+      "x": 32,
+      "y": 32,
+      "w": 552,
+      "h": 552,
+      "radius": 6
+    },
+    {
+      "id": "s2",
+      "x": 616,
+      "y": 32,
+      "w": 552,
+      "h": 552,
+      "radius": 6
+    },
+    {
+      "id": "s3",
+      "x": 32,
+      "y": 616,
+      "w": 552,
+      "h": 552,
+      "radius": 6
+    },
+    {
+      "id": "s4",
+      "x": 616,
+      "y": 616,
+      "w": 552,
+      "h": 552,
+      "radius": 6
+    }
+  ],
+  "background": {
+    "type": "solid",
+    "color": "#FFFFFF"
+  },
+  "decor": [],
+  "controls": [
+    {
+      "key": "background.color",
+      "type": "color",
+      "label": "Paper",
+      "palette": [
+        "#FBF8F5",
+        "#E8C9CB",
+        "#F1E8E1",
+        "#342C30",
+        "#C88F98"
+      ]
+    },
+    {
+      "key": "canvas.border",
+      "type": "range",
+      "label": "Border",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "default": 24
+    },
+    {
+      "key": "decor.footer.text",
+      "type": "text",
+      "label": "Caption",
+      "maxLength": 32
+    }
+  ],
+  "constraints": {
+    "minShots": 4,
+    "maxShots": 4
+  },
+  "export": {
+    "presets": [
+      "square",
+      "stories",
+      "feed-portrait",
+      "original"
+    ]
+  },
+  "meta": {
+    "version": 1,
+    "author": "snapin",
+    "license": "proprietary"
+  }
+}

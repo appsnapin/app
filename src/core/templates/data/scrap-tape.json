@@ -1,0 +1,145 @@
+{
+  "$schema": "https://try.snapin.fun/schemas/template.v1.json",
+  "schema": 1,
+  "id": "scrap-tape",
+  "name": "Scrapbook Tape",
+  "category": "scrapbook",
+  "tags": [
+    "scrapbook",
+    "tape",
+    "4-shots"
+  ],
+  "canvas": {
+    "w": 1080,
+    "h": 1350,
+    "unit": "px",
+    "safeMargin": 32
+  },
+  "slots": [
+    {
+      "id": "s1",
+      "x": 72,
+      "y": 72,
+      "w": 440,
+      "h": 520,
+      "radius": 6,
+      "rotation": -2
+    },
+    {
+      "id": "s2",
+      "x": 568,
+      "y": 96,
+      "w": 440,
+      "h": 520,
+      "radius": 6,
+      "rotation": 2
+    },
+    {
+      "id": "s3",
+      "x": 84,
+      "y": 660,
+      "w": 440,
+      "h": 520,
+      "radius": 6,
+      "rotation": 1.5
+    },
+    {
+      "id": "s4",
+      "x": 556,
+      "y": 676,
+      "w": 440,
+      "h": 520,
+      "radius": 6,
+      "rotation": -1.5
+    }
+  ],
+  "background": {
+    "type": "solid",
+    "color": "#F1E8E1"
+  },
+  "decor": [
+    {
+      "type": "shape",
+      "id": "tape-1",
+      "shape": "tape",
+      "x": 230,
+      "y": 48,
+      "w": 120,
+      "h": 36,
+      "color": "#E8C9CB",
+      "opacity": 0.85,
+      "rotation": -8
+    },
+    {
+      "type": "shape",
+      "id": "tape-2",
+      "shape": "tape",
+      "x": 720,
+      "y": 72,
+      "w": 120,
+      "h": 36,
+      "color": "#E8C9CB",
+      "opacity": 0.85,
+      "rotation": 6
+    },
+    {
+      "type": "text",
+      "id": "footer",
+      "text": "{{date}} · SNAPIN",
+      "x": 540,
+      "y": 1290,
+      "font": "geist-mono",
+      "size": 27,
+      "color": "#7D6E75",
+      "align": "center",
+      "editable": true,
+      "letterSpacing": 2
+    }
+  ],
+  "controls": [
+    {
+      "key": "background.color",
+      "type": "color",
+      "label": "Paper",
+      "palette": [
+        "#FBF8F5",
+        "#E8C9CB",
+        "#F1E8E1",
+        "#342C30",
+        "#C88F98"
+      ]
+    },
+    {
+      "key": "canvas.border",
+      "type": "range",
+      "label": "Border",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "default": 24
+    },
+    {
+      "key": "decor.footer.text",
+      "type": "text",
+      "label": "Caption",
+      "maxLength": 32
+    }
+  ],
+  "constraints": {
+    "minShots": 4,
+    "maxShots": 4
+  },
+  "export": {
+    "presets": [
+      "feed-portrait",
+      "stories",
+      "square",
+      "original"
+    ]
+  },
+  "meta": {
+    "version": 1,
+    "author": "snapin",
+    "license": "proprietary"
+  }
+}

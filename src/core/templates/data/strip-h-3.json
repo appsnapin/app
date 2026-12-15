@@ -1,0 +1,108 @@
+{
+  "$schema": "https://try.snapin.fun/schemas/template.v1.json",
+  "schema": 1,
+  "id": "strip-h-3",
+  "name": "Horizontal Strip 3",
+  "category": "strip-horizontal",
+  "tags": [
+    "horizontal",
+    "3-shots"
+  ],
+  "canvas": {
+    "w": 1600,
+    "h": 640,
+    "unit": "px",
+    "safeMargin": 24
+  },
+  "slots": [
+    {
+      "id": "s1",
+      "x": 48,
+      "y": 48,
+      "w": 480,
+      "h": 490,
+      "radius": 10
+    },
+    {
+      "id": "s2",
+      "x": 560,
+      "y": 48,
+      "w": 480,
+      "h": 490,
+      "radius": 10
+    },
+    {
+      "id": "s3",
+      "x": 1072,
+      "y": 48,
+      "w": 480,
+      "h": 490,
+      "radius": 10
+    }
+  ],
+  "background": {
+    "type": "solid",
+    "color": "#FBF8F5"
+  },
+  "decor": [
+    {
+      "type": "text",
+      "id": "footer",
+      "text": "{{date}} · SNAPIN",
+      "x": 800,
+      "y": 595,
+      "font": "geist-mono",
+      "size": 40,
+      "color": "#7D6E75",
+      "align": "center",
+      "editable": true,
+      "letterSpacing": 2
+    }
+  ],
+  "controls": [
+    {
+      "key": "background.color",
+      "type": "color",
+      "label": "Paper",
+      "palette": [
+        "#FBF8F5",
+        "#E8C9CB",
+        "#F1E8E1",
+        "#342C30",
+        "#C88F98"
+      ]
+    },
+    {
+      "key": "canvas.border",
+      "type": "range",
+      "label": "Border",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "default": 24
+    },
+    {
+      "key": "decor.footer.text",
+      "type": "text",
+      "label": "Caption",
+      "maxLength": 32
+    }
+  ],
+  "constraints": {
+    "minShots": 3,
+    "maxShots": 3
+  },
+  "export": {
+    "presets": [
+      "strip",
+      "square",
+      "stories",
+      "original"
+    ]
+  },
+  "meta": {
+    "version": 1,
+    "author": "snapin",
+    "license": "proprietary"
+  }
+}

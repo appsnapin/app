@@ -1,0 +1,117 @@
+{
+  "$schema": "https://try.snapin.fun/schemas/template.v1.json",
+  "schema": 1,
+  "id": "grid-2x2-gap",
+  "name": "Grid 2×2 Airy",
+  "category": "grid-4",
+  "tags": [
+    "grid",
+    "minimal",
+    "4-shots"
+  ],
+  "canvas": {
+    "w": 1600,
+    "h": 1600,
+    "unit": "px",
+    "safeMargin": 48
+  },
+  "slots": [
+    {
+      "id": "s1",
+      "x": 96,
+      "y": 96,
+      "w": 672,
+      "h": 650,
+      "radius": 16
+    },
+    {
+      "id": "s2",
+      "x": 832,
+      "y": 96,
+      "w": 672,
+      "h": 650,
+      "radius": 16
+    },
+    {
+      "id": "s3",
+      "x": 96,
+      "y": 790,
+      "w": 672,
+      "h": 650,
+      "radius": 16
+    },
+    {
+      "id": "s4",
+      "x": 832,
+      "y": 790,
+      "w": 672,
+      "h": 650,
+      "radius": 16
+    }
+  ],
+  "background": {
+    "type": "solid",
+    "color": "#F7F1ED"
+  },
+  "decor": [
+    {
+      "type": "text",
+      "id": "footer",
+      "text": "{{date}} · SNAPIN",
+      "x": 800,
+      "y": 1525,
+      "font": "geist-mono",
+      "size": 40,
+      "color": "#7D6E75",
+      "align": "center",
+      "editable": true,
+      "letterSpacing": 2
+    }
+  ],
+  "controls": [
+    {
+      "key": "background.color",
+      "type": "color",
+      "label": "Paper",
+      "palette": [
+        "#FBF8F5",
+        "#E8C9CB",
+        "#F1E8E1",
+        "#342C30",
+        "#C88F98"
+      ]
+    },
+    {
+      "key": "canvas.border",
+      "type": "range",
+      "label": "Border",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "default": 24
+    },
+    {
+      "key": "decor.footer.text",
+      "type": "text",
+      "label": "Caption",
+      "maxLength": 32
+    }
+  ],
+  "constraints": {
+    "minShots": 4,
+    "maxShots": 4
+  },
+  "export": {
+    "presets": [
+      "square",
+      "stories",
+      "feed-portrait",
+      "original"
+    ]
+  },
+  "meta": {
+    "version": 1,
+    "author": "snapin",
+    "license": "proprietary"
+  }
+}

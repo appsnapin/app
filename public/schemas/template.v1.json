@@ -1,0 +1,11 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SNAPIN Template v1",
+  "type": "object",
+  "required": ["schema", "id", "name", "category", "tags", "canvas", "slots", "background", "decor", "controls", "constraints", "export", "meta"],
+  "properties": {
+    "schema": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 64 }
+  }
+}

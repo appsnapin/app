@@ -1,0 +1,93 @@
+{
+  "$schema": "https://try.snapin.fun/schemas/template.v1.json",
+  "schema": 1,
+  "id": "portrait-clean",
+  "name": "Portrait Clean",
+  "category": "minimal",
+  "tags": [
+    "minimal",
+    "portrait",
+    "1-shot"
+  ],
+  "canvas": {
+    "w": 1080,
+    "h": 1350,
+    "unit": "px",
+    "safeMargin": 24
+  },
+  "slots": [
+    {
+      "id": "s1",
+      "x": 48,
+      "y": 48,
+      "w": 984,
+      "h": 1200,
+      "radius": 12
+    }
+  ],
+  "background": {
+    "type": "solid",
+    "color": "#FBF8F5"
+  },
+  "decor": [
+    {
+      "type": "text",
+      "id": "footer",
+      "text": "{{date}} · SNAPIN",
+      "x": 540,
+      "y": 1305,
+      "font": "geist-mono",
+      "size": 27,
+      "color": "#7D6E75",
+      "align": "center",
+      "editable": true,
+      "letterSpacing": 2
+    }
+  ],
+  "controls": [
+    {
+      "key": "background.color",
+      "type": "color",
+      "label": "Paper",
+      "palette": [
+        "#FBF8F5",
+        "#E8C9CB",
+        "#F1E8E1",
+        "#342C30",
+        "#C88F98"
+      ]
+    },
+    {
+      "key": "canvas.border",
+      "type": "range",
+      "label": "Border",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "default": 24
+    },
+    {
+      "key": "decor.footer.text",
+      "type": "text",
+      "label": "Caption",
+      "maxLength": 32
+    }
+  ],
+  "constraints": {
+    "minShots": 1,
+    "maxShots": 1
+  },
+  "export": {
+    "presets": [
+      "feed-portrait",
+      "stories",
+      "square",
+      "original"
+    ]
+  },
+  "meta": {
+    "version": 1,
+    "author": "snapin",
+    "license": "proprietary"
+  }
+}

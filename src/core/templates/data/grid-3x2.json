@@ -1,0 +1,133 @@
+{
+  "$schema": "https://try.snapin.fun/schemas/template.v1.json",
+  "schema": 1,
+  "id": "grid-3x2",
+  "name": "Contact Sheet 6",
+  "category": "grid-6",
+  "tags": [
+    "contact",
+    "film",
+    "6-shots"
+  ],
+  "canvas": {
+    "w": 1500,
+    "h": 1200,
+    "unit": "px",
+    "safeMargin": 28
+  },
+  "slots": [
+    {
+      "id": "s1",
+      "x": 48,
+      "y": 64,
+      "w": 448,
+      "h": 500,
+      "radius": 4
+    },
+    {
+      "id": "s2",
+      "x": 526,
+      "y": 64,
+      "w": 448,
+      "h": 500,
+      "radius": 4
+    },
+    {
+      "id": "s3",
+      "x": 1004,
+      "y": 64,
+      "w": 448,
+      "h": 500,
+      "radius": 4
+    },
+    {
+      "id": "s4",
+      "x": 48,
+      "y": 594,
+      "w": 448,
+      "h": 500,
+      "radius": 4
+    },
+    {
+      "id": "s5",
+      "x": 526,
+      "y": 594,
+      "w": 448,
+      "h": 500,
+      "radius": 4
+    },
+    {
+      "id": "s6",
+      "x": 1004,
+      "y": 594,
+      "w": 448,
+      "h": 500,
+      "radius": 4
+    }
+  ],
+  "background": {
+    "type": "solid",
+    "color": "#342C30"
+  },
+  "decor": [
+    {
+      "type": "text",
+      "id": "footer",
+      "text": "CONTACT SHEET · {{date}}",
+      "x": 750,
+      "y": 1155,
+      "font": "geist-mono",
+      "size": 38,
+      "color": "#E8C9CB",
+      "align": "center",
+      "editable": true,
+      "letterSpacing": 2
+    }
+  ],
+  "controls": [
+    {
+      "key": "background.color",
+      "type": "color",
+      "label": "Paper",
+      "palette": [
+        "#FBF8F5",
+        "#E8C9CB",
+        "#F1E8E1",
+        "#342C30",
+        "#C88F98"
+      ]
+    },
+    {
+      "key": "canvas.border",
+      "type": "range",
+      "label": "Border",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "default": 24
+    },
+    {
+      "key": "decor.footer.text",
+      "type": "text",
+      "label": "Caption",
+      "maxLength": 32
+    }
+  ],
+  "constraints": {
+    "minShots": 6,
+    "maxShots": 6
+  },
+  "export": {
+    "presets": [
+      "strip",
+      "square",
+      "stories",
+      "original"
+    ]
+  },
+  "meta": {
+    "version": 1,
+    "author": "snapin",
+    "license": "proprietary"
+  }
+}

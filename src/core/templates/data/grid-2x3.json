@@ -1,0 +1,132 @@
+{
+  "$schema": "https://try.snapin.fun/schemas/template.v1.json",
+  "schema": 1,
+  "id": "grid-2x3",
+  "name": "Grid 2×3",
+  "category": "grid-6",
+  "tags": [
+    "grid",
+    "6-shots"
+  ],
+  "canvas": {
+    "w": 1200,
+    "h": 1800,
+    "unit": "px",
+    "safeMargin": 28
+  },
+  "slots": [
+    {
+      "id": "s1",
+      "x": 48,
+      "y": 48,
+      "w": 536,
+      "h": 520,
+      "radius": 10
+    },
+    {
+      "id": "s2",
+      "x": 616,
+      "y": 48,
+      "w": 536,
+      "h": 520,
+      "radius": 10
+    },
+    {
+      "id": "s3",
+      "x": 48,
+      "y": 592,
+      "w": 536,
+      "h": 520,
+      "radius": 10
+    },
+    {
+      "id": "s4",
+      "x": 616,
+      "y": 592,
+      "w": 536,
+      "h": 520,
+      "radius": 10
+    },
+    {
+      "id": "s5",
+      "x": 48,
+      "y": 1136,
+      "w": 536,
+      "h": 520,
+      "radius": 10
+    },
+    {
+      "id": "s6",
+      "x": 616,
+      "y": 1136,
+      "w": 536,
+      "h": 520,
+      "radius": 10
+    }
+  ],
+  "background": {
+    "type": "solid",
+    "color": "#FBF8F5"
+  },
+  "decor": [
+    {
+      "type": "text",
+      "id": "footer",
+      "text": "{{date}} · SNAPIN",
+      "x": 600,
+      "y": 1740,
+      "font": "geist-mono",
+      "size": 30,
+      "color": "#7D6E75",
+      "align": "center",
+      "editable": true,
+      "letterSpacing": 2
+    }
+  ],
+  "controls": [
+    {
+      "key": "background.color",
+      "type": "color",
+      "label": "Paper",
+      "palette": [
+        "#FBF8F5",
+        "#E8C9CB",
+        "#F1E8E1",
+        "#342C30",
+        "#C88F98"
+      ]
+    },
+    {
+      "key": "canvas.border",
+      "type": "range",
+      "label": "Border",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "default": 24
+    },
+    {
+      "key": "decor.footer.text",
+      "type": "text",
+      "label": "Caption",
+      "maxLength": 32
+    }
+  ],
+  "constraints": {
+    "minShots": 6,
+    "maxShots": 6
+  },
+  "export": {
+    "presets": [
+      "stories",
+      "feed-portrait",
+      "strip",
+      "original"
+    ]
+  },
+  "meta": {
+    "version": 1,
+    "author": "snapin",
+    "license": "proprietary"
+  }
+}

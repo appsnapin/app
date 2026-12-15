@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Allow: /help
+Disallow: /studio
+Disallow: /booth
+Disallow: /creations
+Disallow: /settings
+Sitemap: https://try.snapin.fun/sitemap.xml

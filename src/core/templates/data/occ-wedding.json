@@ -1,0 +1,117 @@
+{
+  "$schema": "https://try.snapin.fun/schemas/template.v1.json",
+  "schema": 1,
+  "id": "occ-wedding",
+  "name": "Wedding Keepsake",
+  "category": "occasion",
+  "tags": [
+    "occasion",
+    "wedding",
+    "4-shots"
+  ],
+  "canvas": {
+    "w": 600,
+    "h": 1800,
+    "unit": "px",
+    "safeMargin": 24
+  },
+  "slots": [
+    {
+      "id": "s1",
+      "x": 44,
+      "y": 44,
+      "w": 512,
+      "h": 396,
+      "radius": 4
+    },
+    {
+      "id": "s2",
+      "x": 44,
+      "y": 460,
+      "w": 512,
+      "h": 396,
+      "radius": 4
+    },
+    {
+      "id": "s3",
+      "x": 44,
+      "y": 876,
+      "w": 512,
+      "h": 396,
+      "radius": 4
+    },
+    {
+      "id": "s4",
+      "x": 44,
+      "y": 1292,
+      "w": 512,
+      "h": 396,
+      "radius": 4
+    }
+  ],
+  "background": {
+    "type": "solid",
+    "color": "#FBF8F5"
+  },
+  "decor": [
+    {
+      "type": "text",
+      "id": "footer",
+      "text": "ALWAYS · {{date}}",
+      "x": 300,
+      "y": 1750,
+      "font": "geist-mono",
+      "size": 16,
+      "color": "#5C4F55",
+      "align": "center",
+      "editable": true,
+      "letterSpacing": 2
+    }
+  ],
+  "controls": [
+    {
+      "key": "background.color",
+      "type": "color",
+      "label": "Paper",
+      "palette": [
+        "#FBF8F5",
+        "#E8C9CB",
+        "#F1E8E1",
+        "#342C30",
+        "#C88F98"
+      ]
+    },
+    {
+      "key": "canvas.border",
+      "type": "range",
+      "label": "Border",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "default": 24
+    },
+    {
+      "key": "decor.footer.text",
+      "type": "text",
+      "label": "Caption",
+      "maxLength": 32
+    }
+  ],
+  "constraints": {
+    "minShots": 4,
+    "maxShots": 4
+  },
+  "export": {
+    "presets": [
+      "strip",
+      "stories",
+      "feed-portrait",
+      "original"
+    ]
+  },
+  "meta": {
+    "version": 1,
+    "author": "snapin",
+    "license": "proprietary"
+  }
+}

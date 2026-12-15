@@ -1,0 +1,108 @@
+{
+  "$schema": "https://try.snapin.fun/schemas/template.v1.json",
+  "schema": 1,
+  "id": "trio-l",
+  "name": "Trio Editorial",
+  "category": "trio",
+  "tags": [
+    "trio",
+    "3-shots"
+  ],
+  "canvas": {
+    "w": 1200,
+    "h": 1500,
+    "unit": "px",
+    "safeMargin": 32
+  },
+  "slots": [
+    {
+      "id": "s1",
+      "x": 56,
+      "y": 56,
+      "w": 680,
+      "h": 1300,
+      "radius": 10
+    },
+    {
+      "id": "s2",
+      "x": 760,
+      "y": 56,
+      "w": 384,
+      "h": 638,
+      "radius": 10
+    },
+    {
+      "id": "s3",
+      "x": 760,
+      "y": 718,
+      "w": 384,
+      "h": 638,
+      "radius": 10
+    }
+  ],
+  "background": {
+    "type": "solid",
+    "color": "#FBF8F5"
+  },
+  "decor": [
+    {
+      "type": "text",
+      "id": "footer",
+      "text": "{{date}} · SNAPIN",
+      "x": 600,
+      "y": 1430,
+      "font": "geist-mono",
+      "size": 30,
+      "color": "#7D6E75",
+      "align": "center",
+      "editable": true,
+      "letterSpacing": 2
+    }
+  ],
+  "controls": [
+    {
+      "key": "background.color",
+      "type": "color",
+      "label": "Paper",
+      "palette": [
+        "#FBF8F5",
+        "#E8C9CB",
+        "#F1E8E1",
+        "#342C30",
+        "#C88F98"
+      ]
+    },
+    {
+      "key": "canvas.border",
+      "type": "range",
+      "label": "Border",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "default": 24
+    },
+    {
+      "key": "decor.footer.text",
+      "type": "text",
+      "label": "Caption",
+      "maxLength": 32
+    }
+  ],
+  "constraints": {
+    "minShots": 3,
+    "maxShots": 3
+  },
+  "export": {
+    "presets": [
+      "feed-portrait",
+      "stories",
+      "square",
+      "original"
+    ]
+  },
+  "meta": {
+    "version": 1,
+    "author": "snapin",
+    "license": "proprietary"
+  }
+}

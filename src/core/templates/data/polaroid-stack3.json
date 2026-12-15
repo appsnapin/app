@@ -1,0 +1,112 @@
+{
+  "$schema": "https://try.snapin.fun/schemas/template.v1.json",
+  "schema": 1,
+  "id": "polaroid-stack3",
+  "name": "Polaroid Stack",
+  "category": "polaroid",
+  "tags": [
+    "polaroid",
+    "stack",
+    "3-shots"
+  ],
+  "canvas": {
+    "w": 1600,
+    "h": 1600,
+    "unit": "px",
+    "safeMargin": 40
+  },
+  "slots": [
+    {
+      "id": "s1",
+      "x": 140,
+      "y": 140,
+      "w": 680,
+      "h": 680,
+      "radius": 6,
+      "rotation": -6
+    },
+    {
+      "id": "s2",
+      "x": 760,
+      "y": 180,
+      "w": 680,
+      "h": 680,
+      "radius": 6,
+      "rotation": 5
+    },
+    {
+      "id": "s3",
+      "x": 440,
+      "y": 720,
+      "w": 680,
+      "h": 680,
+      "radius": 6,
+      "rotation": -2
+    }
+  ],
+  "background": {
+    "type": "solid",
+    "color": "#F1E8E1"
+  },
+  "decor": [
+    {
+      "type": "text",
+      "id": "footer",
+      "text": "{{date}} · SNAPIN",
+      "x": 800,
+      "y": 1520,
+      "font": "geist-mono",
+      "size": 40,
+      "color": "#7D6E75",
+      "align": "center",
+      "editable": true,
+      "letterSpacing": 2
+    }
+  ],
+  "controls": [
+    {
+      "key": "background.color",
+      "type": "color",
+      "label": "Paper",
+      "palette": [
+        "#FBF8F5",
+        "#E8C9CB",
+        "#F1E8E1",
+        "#342C30",
+        "#C88F98"
+      ]
+    },
+    {
+      "key": "canvas.border",
+      "type": "range",
+      "label": "Border",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "default": 24
+    },
+    {
+      "key": "decor.footer.text",
+      "type": "text",
+      "label": "Caption",
+      "maxLength": 32
+    }
+  ],
+  "constraints": {
+    "minShots": 3,
+    "maxShots": 3
+  },
+  "export": {
+    "presets": [
+      "square",
+      "stories",
+      "feed-portrait",
+      "original"
+    ]
+  },
+  "meta": {
+    "version": 1,
+    "author": "snapin",
+    "license": "proprietary"
+  }
+}

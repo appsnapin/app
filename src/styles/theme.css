@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory-50: var(--c-ivory-50);
+  --color-ivory-100: var(--c-ivory-100);
+  --color-cream-200: var(--c-cream-200);
+  --color-sand-300: var(--c-sand-300);
+  --color-blush-200: var(--c-blush-200);
+  --color-blush-300: var(--c-blush-300);
+  --color-rose-400: var(--c-rose-400);
+  --color-rose-500: var(--c-rose-500);
+  --color-rose-700: var(--c-rose-700);
+  --color-rose-900: var(--c-rose-900);
+  --color-cocoa-900: var(--c-cocoa-900);
+  --color-cocoa-700: var(--c-cocoa-700);
+  --color-cocoa-500: var(--c-cocoa-500);
+  --color-night-900: var(--c-night-900);
+  --color-night-800: var(--c-night-800);
+  --color-success: var(--c-success);
+  --color-warning: var(--c-warning);
+  --color-danger: var(--c-danger);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}

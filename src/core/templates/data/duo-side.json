@@ -1,0 +1,101 @@
+{
+  "$schema": "https://try.snapin.fun/schemas/template.v1.json",
+  "schema": 1,
+  "id": "duo-side",
+  "name": "Duo Side-by-Side",
+  "category": "duo",
+  "tags": [
+    "duo",
+    "2-shots"
+  ],
+  "canvas": {
+    "w": 1600,
+    "h": 1000,
+    "unit": "px",
+    "safeMargin": 32
+  },
+  "slots": [
+    {
+      "id": "s1",
+      "x": 48,
+      "y": 64,
+      "w": 736,
+      "h": 820,
+      "radius": 12
+    },
+    {
+      "id": "s2",
+      "x": 816,
+      "y": 64,
+      "w": 736,
+      "h": 820,
+      "radius": 12
+    }
+  ],
+  "background": {
+    "type": "solid",
+    "color": "#FBF8F5"
+  },
+  "decor": [
+    {
+      "type": "text",
+      "id": "footer",
+      "text": "{{date}} · SNAPIN",
+      "x": 800,
+      "y": 945,
+      "font": "geist-mono",
+      "size": 40,
+      "color": "#7D6E75",
+      "align": "center",
+      "editable": true,
+      "letterSpacing": 2
+    }
+  ],
+  "controls": [
+    {
+      "key": "background.color",
+      "type": "color",
+      "label": "Paper",
+      "palette": [
+        "#FBF8F5",
+        "#E8C9CB",
+        "#F1E8E1",
+        "#342C30",
+        "#C88F98"
+      ]
+    },
+    {
+      "key": "canvas.border",
+      "type": "range",
+      "label": "Border",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "default": 24
+    },
+    {
+      "key": "decor.footer.text",
+      "type": "text",
+      "label": "Caption",
+      "maxLength": 32
+    }
+  ],
+  "constraints": {
+    "minShots": 2,
+    "maxShots": 2
+  },
+  "export": {
+    "presets": [
+      "strip",
+      "square",
+      "feed-portrait",
+      "stories",
+      "original"
+    ]
+  },
+  "meta": {
+    "version": 1,
+    "author": "snapin",
+    "license": "proprietary"
+  }
+}

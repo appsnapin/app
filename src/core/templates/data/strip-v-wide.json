@@ -1,0 +1,117 @@
+{
+  "$schema": "https://try.snapin.fun/schemas/template.v1.json",
+  "schema": 1,
+  "id": "strip-v-wide",
+  "name": "Wide Margin Strip",
+  "category": "strip-vertical",
+  "tags": [
+    "minimal",
+    "wide",
+    "4-shots"
+  ],
+  "canvas": {
+    "w": 720,
+    "h": 1920,
+    "unit": "px",
+    "safeMargin": 32
+  },
+  "slots": [
+    {
+      "id": "s1",
+      "x": 80,
+      "y": 80,
+      "w": 560,
+      "h": 380,
+      "radius": 12
+    },
+    {
+      "id": "s2",
+      "x": 80,
+      "y": 490,
+      "w": 560,
+      "h": 380,
+      "radius": 12
+    },
+    {
+      "id": "s3",
+      "x": 80,
+      "y": 900,
+      "w": 560,
+      "h": 380,
+      "radius": 12
+    },
+    {
+      "id": "s4",
+      "x": 80,
+      "y": 1310,
+      "w": 560,
+      "h": 380,
+      "radius": 12
+    }
+  ],
+  "background": {
+    "type": "solid",
+    "color": "#F7F1ED"
+  },
+  "decor": [
+    {
+      "type": "text",
+      "id": "footer",
+      "text": "{{date}} · SNAPIN",
+      "x": 360,
+      "y": 1810,
+      "font": "geist-mono",
+      "size": 18,
+      "color": "#7D6E75",
+      "align": "center",
+      "editable": true,
+      "letterSpacing": 2
+    }
+  ],
+  "controls": [
+    {
+      "key": "background.color",
+      "type": "color",
+      "label": "Paper",
+      "palette": [
+        "#FBF8F5",
+        "#E8C9CB",
+        "#F1E8E1",
+        "#342C30",
+        "#C88F98"
+      ]
+    },
+    {
+      "key": "canvas.border",
+      "type": "range",
+      "label": "Border",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "default": 24
+    },
+    {
+      "key": "decor.footer.text",
+      "type": "text",
+      "label": "Caption",
+      "maxLength": 32
+    }
+  ],
+  "constraints": {
+    "minShots": 4,
+    "maxShots": 4
+  },
+  "export": {
+    "presets": [
+      "strip",
+      "stories",
+      "feed-portrait",
+      "original"
+    ]
+  },
+  "meta": {
+    "version": 1,
+    "author": "snapin",
+    "license": "proprietary"
+  }
+}

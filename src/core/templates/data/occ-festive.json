@@ -1,0 +1,119 @@
+{
+  "$schema": "https://try.snapin.fun/schemas/template.v1.json",
+  "schema": 1,
+  "id": "occ-festive",
+  "name": "Golden Hour Party",
+  "category": "occasion",
+  "tags": [
+    "occasion",
+    "party",
+    "4-shots"
+  ],
+  "canvas": {
+    "w": 600,
+    "h": 1800,
+    "unit": "px",
+    "safeMargin": 24
+  },
+  "slots": [
+    {
+      "id": "s1",
+      "x": 40,
+      "y": 40,
+      "w": 520,
+      "h": 400,
+      "radius": 12
+    },
+    {
+      "id": "s2",
+      "x": 40,
+      "y": 460,
+      "w": 520,
+      "h": 400,
+      "radius": 12
+    },
+    {
+      "id": "s3",
+      "x": 40,
+      "y": 880,
+      "w": 520,
+      "h": 400,
+      "radius": 12
+    },
+    {
+      "id": "s4",
+      "x": 40,
+      "y": 1300,
+      "w": 520,
+      "h": 400,
+      "radius": 12
+    }
+  ],
+  "background": {
+    "type": "gradient",
+    "from": "#F7F1ED",
+    "to": "#E8C9CB",
+    "angle": 160
+  },
+  "decor": [
+    {
+      "type": "text",
+      "id": "footer",
+      "text": "TONIGHT · {{date}}",
+      "x": 300,
+      "y": 1750,
+      "font": "geist-mono",
+      "size": 16,
+      "color": "#5A2F38",
+      "align": "center",
+      "editable": true,
+      "letterSpacing": 2
+    }
+  ],
+  "controls": [
+    {
+      "key": "background.color",
+      "type": "color",
+      "label": "Paper",
+      "palette": [
+        "#FBF8F5",
+        "#E8C9CB",
+        "#F1E8E1",
+        "#342C30",
+        "#C88F98"
+      ]
+    },
+    {
+      "key": "canvas.border",
+      "type": "range",
+      "label": "Border",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "default": 24
+    },
+    {
+      "key": "decor.footer.text",
+      "type": "text",
+      "label": "Caption",
+      "maxLength": 32
+    }
+  ],
+  "constraints": {
+    "minShots": 4,
+    "maxShots": 4
+  },
+  "export": {
+    "presets": [
+      "strip",
+      "stories",
+      "feed-portrait",
+      "original"
+    ]
+  },
+  "meta": {
+    "version": 1,
+    "author": "snapin",
+    "license": "proprietary"
+  }
+}

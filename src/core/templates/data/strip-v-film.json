@@ -1,0 +1,139 @@
+{
+  "$schema": "https://try.snapin.fun/schemas/template.v1.json",
+  "schema": 1,
+  "id": "strip-v-film",
+  "name": "Film Roll Strip",
+  "category": "strip-vertical",
+  "tags": [
+    "film",
+    "analogue",
+    "4-shots"
+  ],
+  "canvas": {
+    "w": 640,
+    "h": 1840,
+    "unit": "px",
+    "safeMargin": 24
+  },
+  "slots": [
+    {
+      "id": "s1",
+      "x": 76,
+      "y": 48,
+      "w": 488,
+      "h": 396,
+      "radius": 4
+    },
+    {
+      "id": "s2",
+      "x": 76,
+      "y": 468,
+      "w": 488,
+      "h": 396,
+      "radius": 4
+    },
+    {
+      "id": "s3",
+      "x": 76,
+      "y": 888,
+      "w": 488,
+      "h": 396,
+      "radius": 4
+    },
+    {
+      "id": "s4",
+      "x": 76,
+      "y": 1308,
+      "w": 488,
+      "h": 396,
+      "radius": 4
+    }
+  ],
+  "background": {
+    "type": "solid",
+    "color": "#342C30"
+  },
+  "decor": [
+    {
+      "type": "shape",
+      "id": "perf-l",
+      "shape": "perforation",
+      "x": 20,
+      "y": 40,
+      "w": 28,
+      "h": 1680,
+      "color": "#F7F1ED",
+      "opacity": 0.75
+    },
+    {
+      "type": "shape",
+      "id": "perf-r",
+      "shape": "perforation",
+      "x": 592,
+      "y": 40,
+      "w": 28,
+      "h": 1680,
+      "color": "#F7F1ED",
+      "opacity": 0.75
+    },
+    {
+      "type": "text",
+      "id": "footer",
+      "text": "KODAK · {{date}}",
+      "x": 320,
+      "y": 1775,
+      "font": "geist-mono",
+      "size": 16,
+      "color": "#E8C9CB",
+      "align": "center",
+      "editable": true,
+      "letterSpacing": 2
+    }
+  ],
+  "controls": [
+    {
+      "key": "background.color",
+      "type": "color",
+      "label": "Paper",
+      "palette": [
+        "#FBF8F5",
+        "#E8C9CB",
+        "#F1E8E1",
+        "#342C30",
+        "#C88F98"
+      ]
+    },
+    {
+      "key": "canvas.border",
+      "type": "range",
+      "label": "Border",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "default": 24
+    },
+    {
+      "key": "decor.footer.text",
+      "type": "text",
+      "label": "Caption",
+      "maxLength": 32
+    }
+  ],
+  "constraints": {
+    "minShots": 4,
+    "maxShots": 4
+  },
+  "export": {
+    "presets": [
+      "strip",
+      "stories",
+      "feed-portrait",
+      "original"
+    ]
+  },
+  "meta": {
+    "version": 1,
+    "author": "snapin",
+    "license": "proprietary"
+  }
+}
