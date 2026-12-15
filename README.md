@@ -1,4 +1,4 @@
-# SNAPIN App (`try.snapin.fun`)
+# SNAPIN App (`snapin-app-six.vercel.app`)
 
 Browser-based digital photobooth PWA. Photos, edits, and exports run 100% on-device with zero backend.
 

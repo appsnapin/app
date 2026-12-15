@@ -1,5 +1,5 @@
 {
-  "$schema": "https://try.snapin.fun/schemas/template.v1.json",
+  "$schema": "https://snapin-app-six.vercel.app/schemas/template.v1.json",
   "schema": 1,
   "id": "polaroid-instax",
   "name": "Mini Instant",

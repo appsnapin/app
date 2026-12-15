@@ -39,8 +39,8 @@ export function Help() {
           <p className="text-[0.9375rem] text-cocoa-700 m-0">
             Your photos never leave your device. Everything is processed in your browser and saved
             locally in IndexedDB. Questions? Email{' '}
-            <a href="mailto:hey@snapin.fun" className="text-rose-700 underline">
-              hey@snapin.fun
+            <a href="mailto:surujbrh@outlook.com" className="text-rose-700 underline">
+              surujbrh@outlook.com
             </a>
             .
           </p>

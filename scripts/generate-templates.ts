@@ -48,7 +48,7 @@ function footer(y: number, w: number, text = '{{date}} · SNAPIN', color = '#7D6
 
 function makeTemplate(t: Omit<TemplateV1, '$schema' | 'schema' | 'meta'>): TemplateV1 {
   return {
-    $schema: 'https://try.snapin.fun/schemas/template.v1.json',
+    $schema: 'https://snapin-app-six.vercel.app/schemas/template.v1.json',
     schema: 1,
     ...t,
     meta: { version: 1, author: 'snapin', license: 'proprietary' },

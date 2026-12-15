@@ -61,7 +61,7 @@ export function ExportSheet({ open, onClose }: ExportSheetProps) {
       void encodeRecipe(composition)
         .then(({ payload }) => {
           if (!cancelled) {
-            setRecipeUrl(`https://try.snapin.fun/#r=${payload}`);
+            setRecipeUrl(`https://snapin-app-six.vercel.app/#r=${payload}`);
           }
         })
         .catch(() => {

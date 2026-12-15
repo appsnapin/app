@@ -5,4 +5,4 @@ Disallow: /studio
 Disallow: /booth
 Disallow: /creations
 Disallow: /settings
-Sitemap: https://try.snapin.fun/sitemap.xml
+Sitemap: https://snapin-app-six.vercel.app/sitemap.xml

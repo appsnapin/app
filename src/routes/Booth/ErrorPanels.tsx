@@ -145,7 +145,7 @@ export function BoothStatusPanel({
       <div className="flex flex-col gap-3">
         {info.isExternal ? (
           <a
-            href="https://try.snapin.fun"
+            href="https://snapin-app-six.vercel.app"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 h-12 px-5 rounded-full bg-rose-700 text-white font-medium no-underline"

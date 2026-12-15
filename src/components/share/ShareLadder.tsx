@@ -73,7 +73,7 @@ export function ShareLadder({ blob, filename, recipeUrl, onDownload }: ShareLadd
     }
   };
 
-  const waHref = `https://wa.me/?text=${encodeURIComponent(`${caption} https://try.snapin.fun`)}`;
+  const waHref = `https://wa.me/?text=${encodeURIComponent(`${caption} https://snapin-app-six.vercel.app`)}`;
 
   return (
     <div className="flex flex-col gap-4">

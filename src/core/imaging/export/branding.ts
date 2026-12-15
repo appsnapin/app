@@ -21,7 +21,7 @@ export function drawBrandingMark(
     ctx.fillStyle = 'rgba(92, 79, 85, 0.72)';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('snapin.fun', width / 2, y);
+    ctx.fillText('snapin-web-teal.vercel.app', width / 2, y);
     ctx.restore();
     return;
   }
