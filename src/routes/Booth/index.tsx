@@ -163,12 +163,16 @@ export function Booth() {
 
     cancelledRef.current = false;
     const isSingleRetake = booth.retakeSlotIndex !== null;
-    const needed = isSingleRetake ? 1 : Math.max(1, booth.targetShots - booth.shots.length);
+    const timerSec = settings.timerSeconds;
+    const remainingNeeded = isSingleRetake
+      ? 1
+      : Math.max(1, booth.targetShots - useBoothStore.getState().shots.length);
+    // Manual mode (timer Off) captures 1 frame per tap; timed mode runs all remaining shots
+    const shotsThisRun = timerSec === 0 ? 1 : remainingNeeded;
 
-    for (let i = 0; i < needed; i++) {
+    for (let i = 0; i < shotsThisRun; i++) {
       if (cancelledRef.current) break;
 
-      const timerSec = settings.timerSeconds;
       if (timerSec > 0) {
         booth.setPhase('countdown');
         const ok = await countdown.run(timerSec, (rem) => {
@@ -185,14 +189,15 @@ export function Booth() {
       booth.setPhase('capturing');
       await takeSingleShot(isSingleRetake ? booth.retakeSlotIndex : null);
 
-      if (i < needed - 1 && !cancelledRef.current && timerSec > 0) {
+      if (i < shotsThisRun - 1 && !cancelledRef.current && timerSec > 0) {
         booth.setPhase('between-shots');
         await new Promise((r) => setTimeout(r, settings.intervalSeconds * 1000));
       }
     }
 
     if (!cancelledRef.current) {
-      if (isSingleRetake || booth.shots.length + (isSingleRetake ? 0 : needed) >= booth.targetShots) {
+      const currentCount = useBoothStore.getState().shots.length;
+      if (isSingleRetake || currentCount >= booth.targetShots) {
         booth.setPhase('review');
         window.setTimeout(() => camera.stop(), 600);
       } else {
@@ -430,6 +435,13 @@ export function Booth() {
                   >
                     {booth.countdownValue}
                   </span>
+                </div>
+              )}
+
+              {/* Manual mode prompt */}
+              {settings.timerSeconds === 0 && booth.phase !== 'capturing' && (
+                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-night-900/75 text-ivory-50 font-mono-meta whitespace-nowrap pointer-events-none">
+                  TAP SHUTTER · FRAME {Math.min(booth.targetShots, booth.shots.length + 1)} OF {booth.targetShots}
                 </div>
               )}
 

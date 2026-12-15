@@ -58,6 +58,21 @@ const TOOL_TABS: Array<{ id: ToolTab; label: string; icon: typeof Sparkles }> = 
   { id: 'photos', label: 'Photos', icon: ImageIcon },
 ];
 
+const LOOK_SWATCHES: Record<string, string> = {
+  original: '#F7F1ED',
+  rose: '#E8C9CB',
+  porcelain: '#FBF8F5',
+  film: '#D9D2C5',
+  vintage: '#DFC9B4',
+  mono: '#B9B4B2',
+  noir: '#342C30',
+  flash: '#EDEFF2',
+  dream: '#F2DEDF',
+  cool: '#C9D8E8',
+  golden: '#F4D5A9',
+  fade: '#E3DBD7',
+};
+
 const BG_SWATCHES = ['#FBF8F5', '#F7F1ED', '#F1E8E1', '#E8C9CB', '#F2DEDF', '#C88F98', '#342C30'];
 const FONT_OPTIONS: Array<{ id: FontChoice; label: string }> = [
   { id: 'instrument-serif', label: 'Instrument Serif' },
@@ -461,7 +476,7 @@ export function Studio() {
   };
 
   return (
-    <div className="min-h-dvh flex flex-col bg-ivory-100">
+    <div className="h-dvh w-full max-w-full overflow-hidden flex flex-col bg-ivory-100">
       <input
         ref={slotFileInputRef}
         type="file"
@@ -471,13 +486,13 @@ export function Studio() {
       />
 
       {/* Top Studio Bar */}
-      <header className="h-14 px-3 sm:px-5 border-b border-sand-300 bg-white flex items-center justify-between gap-2 sticky top-0 z-30">
-        <div className="flex items-center gap-2">
+      <header className="h-14 w-full px-2.5 sm:px-5 border-b border-sand-300 bg-white flex items-center justify-between gap-2 shrink-0 z-30">
+        <div className="flex items-center gap-1 min-w-0 flex-1">
           <button
             type="button"
             onClick={() => navigate('/')}
             aria-label="Back to home"
-            className="p-2 rounded-full hover:bg-cream-200 cursor-pointer"
+            className="w-9 h-9 shrink-0 rounded-full hover:bg-cream-200 flex items-center justify-center cursor-pointer"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
@@ -488,18 +503,18 @@ export function Studio() {
             onChange={(e) =>
               store.updateComposition((prev) => ({ ...prev, name: e.target.value }), true)
             }
-            className="text-[0.9375rem] font-semibold text-cocoa-900 bg-transparent border-none focus:outline-none focus:bg-cream-200/60 px-2 py-1 rounded-lg max-w-[160px] sm:max-w-[240px]"
+            className="min-w-0 w-full max-w-[140px] sm:max-w-[240px] text-[0.875rem] sm:text-[0.9375rem] font-semibold text-cocoa-900 bg-transparent border-none focus:outline-none focus:bg-cream-200/60 px-2 py-1 rounded-lg truncate"
           />
         </div>
 
-        <div className="flex items-center gap-1 sm:gap-2">
+        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
           <button
             type="button"
             disabled={!canUndo}
             onClick={() => store.undo()}
             aria-label={COPY.studio.undo}
             title="Undo · ⌘Z"
-            className="p-2.5 rounded-full hover:bg-cream-200 disabled:opacity-30 cursor-pointer"
+            className="w-9 h-9 rounded-full hover:bg-cream-200 disabled:opacity-30 flex items-center justify-center cursor-pointer"
           >
             <Undo2 className="w-4 h-4" />
           </button>
@@ -509,7 +524,7 @@ export function Studio() {
             onClick={() => store.redo()}
             aria-label={COPY.studio.redo}
             title="Redo · ⇧⌘Z"
-            className="p-2.5 rounded-full hover:bg-cream-200 disabled:opacity-30 cursor-pointer"
+            className="w-9 h-9 rounded-full hover:bg-cream-200 disabled:opacity-30 flex items-center justify-center cursor-pointer"
           >
             <Redo2 className="w-4 h-4" />
           </button>
@@ -518,23 +533,29 @@ export function Studio() {
             onClick={() => setConfirmReset(true)}
             aria-label={COPY.studio.resetAll}
             title={COPY.studio.resetAll}
-            className="p-2.5 rounded-full hover:bg-cream-200 cursor-pointer hidden sm:inline-flex"
+            className="w-9 h-9 rounded-full hover:bg-cream-200 cursor-pointer hidden sm:inline-flex items-center justify-center"
           >
             <RotateCcw className="w-4 h-4" />
           </button>
-          <Button
-            variant="secondary"
-            size="sm"
-            loading={store.saving}
+          <button
+            type="button"
+            disabled={store.saving}
             onClick={() => void handleSaveToCreations()}
+            aria-label="Save to My Creations"
+            title="Save"
+            className="h-9 px-2.5 sm:px-3.5 rounded-full bg-white border border-sand-300 text-cocoa-900 text-[0.8125rem] font-medium inline-flex items-center gap-1.5 hover:bg-ivory-50 cursor-pointer"
           >
             <BookmarkCheck className="w-4 h-4" />
             <span className="hidden sm:inline">Save</span>
-          </Button>
-          <Button variant="primary" size="sm" onClick={() => setExportOpen(true)}>
+          </button>
+          <button
+            type="button"
+            onClick={() => setExportOpen(true)}
+            className="h-9 px-3.5 sm:px-4 rounded-full bg-rose-700 text-white text-[0.8125rem] font-medium inline-flex items-center gap-1.5 hover:bg-rose-900 cursor-pointer"
+          >
             <Download className="w-4 h-4" />
-            {COPY.studio.export}
-          </Button>
+            <span>{COPY.studio.export}</span>
+          </button>
         </div>
       </header>
 
@@ -588,10 +609,10 @@ export function Studio() {
               void assignFileToSlot(file, target);
             }
           }}
-          className="flex-1 flex flex-col items-center justify-center p-4 sm:p-8 overflow-auto bg-ivory-100 min-h-[45vh] relative"
+          className="flex-1 flex flex-col items-center justify-center p-3 sm:p-6 overflow-hidden bg-ivory-100 min-h-0 relative"
         >
           {dropTargetSlotId && (
-            <div className="absolute inset-4 z-20 rounded-3xl border-2 border-dashed border-rose-700 bg-blush-200/60 backdrop-blur-[2px] flex items-center justify-center pointer-events-none">
+            <div className="absolute inset-3 z-20 rounded-3xl border-2 border-dashed border-rose-700 bg-blush-200/70 backdrop-blur-[2px] flex items-center justify-center pointer-events-none">
               <div className="glass px-5 py-2.5 rounded-full text-[0.875rem] font-semibold text-rose-900">
                 Drop photo into Frame 0{composition.slots.findIndex((s) => s.slotId === dropTargetSlotId) + 1}
               </div>
@@ -599,7 +620,7 @@ export function Studio() {
           )}
 
           <div
-            className="transition-transform duration-150"
+            className="transition-transform duration-150 flex items-center justify-center min-h-0"
             style={{ transform: `scale(${store.zoom})` }}
           >
             <canvas
@@ -608,81 +629,79 @@ export function Studio() {
               onPointerMove={handleCanvasPointerMove}
               onPointerUp={handleCanvasPointerUp}
               aria-label={`Composition preview using ${template.name}`}
-              className="max-h-[58vh] lg:max-h-[72vh] w-auto rounded-lg shadow-[var(--sh-strip)] bg-white cursor-pointer touch-none"
+              className="max-h-[36dvh] sm:max-h-[44dvh] lg:max-h-[72dvh] max-w-full w-auto rounded-lg shadow-[var(--sh-strip)] bg-white cursor-pointer touch-none object-contain"
             />
           </div>
 
-          {/* Floating Selected-Frame & Zoom Pill */}
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-            {selectedSlot && (
-              <div className="inline-flex items-center gap-1 rounded-full glass px-3 py-1 text-[0.75rem]">
-                <span className="font-mono-meta text-rose-700 pr-1">
-                  Frame 0{composition.slots.indexOf(selectedSlot) + 1}
-                </span>
+          {/* Single Compact Selected-Frame & Zoom Pill */}
+          {selectedSlot && (
+            <div className="mt-2.5 inline-flex items-center gap-1 rounded-full glass px-2.5 py-1 text-[0.75rem] max-w-full overflow-x-auto shrink-0">
+              <span className="font-mono-meta text-rose-700 px-1.5 whitespace-nowrap">
+                0{composition.slots.indexOf(selectedSlot) + 1}/0{composition.slots.length}
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setUploadSlotId(selectedSlot.slotId);
+                  slotFileInputRef.current?.click();
+                }}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-700 text-white font-medium hover:bg-rose-900 cursor-pointer whitespace-nowrap"
+              >
+                <Upload className="w-3 h-3" />
+                Upload
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  navigate(
+                    `/booth?template=${composition.templateId}&slot=${composition.slots.indexOf(selectedSlot)}`,
+                  )
+                }
+                className="inline-flex items-center gap-1 px-2 py-1 rounded-full hover:bg-cream-200 text-cocoa-900 cursor-pointer whitespace-nowrap"
+              >
+                <Camera className="w-3 h-3" />
+                Retake
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  store.updateSlotAdjust(selectedSlot.slotId, {
+                    flipH: !selectedSlot.adjust.flipH,
+                  })
+                }
+                className="px-2 py-1 rounded-full hover:bg-cream-200 text-cocoa-900 cursor-pointer whitespace-nowrap"
+              >
+                Mirror
+              </button>
+              <span className="hidden sm:inline-block w-px h-4 bg-sand-300 mx-0.5" />
+              <div className="hidden sm:inline-flex items-center gap-0.5 font-mono">
                 <button
                   type="button"
-                  onClick={() => {
-                    setUploadSlotId(selectedSlot.slotId);
-                    slotFileInputRef.current?.click();
-                  }}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-700 text-white font-medium hover:bg-rose-900 cursor-pointer"
+                  onClick={() => store.setZoom(store.zoom - 0.15)}
+                  aria-label="Zoom out"
+                  className="px-2 py-0.5 rounded-full hover:bg-cream-200 cursor-pointer"
                 >
-                  <Upload className="w-3 h-3" />
-                  Upload photo
+                  −
                 </button>
                 <button
                   type="button"
-                  onClick={() =>
-                    navigate(
-                      `/booth?template=${composition.templateId}&slot=${composition.slots.indexOf(selectedSlot)}`,
-                    )
-                  }
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full hover:bg-cream-200 text-cocoa-900 cursor-pointer"
+                  onClick={() => store.setZoom(1)}
+                  aria-label="Reset zoom"
+                  className="px-1.5 py-0.5 rounded-full hover:bg-cream-200 cursor-pointer tabular-nums"
                 >
-                  <Camera className="w-3 h-3" />
-                  Retake
+                  {Math.round(store.zoom * 100)}%
                 </button>
                 <button
                   type="button"
-                  onClick={() =>
-                    store.updateSlotAdjust(selectedSlot.slotId, {
-                      flipH: !selectedSlot.adjust.flipH,
-                    })
-                  }
-                  className="px-2 py-1 rounded-full hover:bg-cream-200 text-cocoa-900 cursor-pointer"
+                  onClick={() => store.setZoom(store.zoom + 0.15)}
+                  aria-label="Zoom in"
+                  className="px-2 py-0.5 rounded-full hover:bg-cream-200 cursor-pointer"
                 >
-                  Mirror
+                  +
                 </button>
               </div>
-            )}
-
-            <div className="inline-flex items-center gap-1 rounded-full glass px-2 py-1 text-[0.75rem] font-mono">
-              <button
-                type="button"
-                onClick={() => store.setZoom(store.zoom - 0.15)}
-                aria-label="Zoom out"
-                className="px-2.5 py-1 rounded-full hover:bg-cream-200 cursor-pointer"
-              >
-                −
-              </button>
-              <button
-                type="button"
-                onClick={() => store.setZoom(1)}
-                aria-label="Reset zoom"
-                className="px-2 py-1 rounded-full hover:bg-cream-200 cursor-pointer tabular-nums"
-              >
-                {Math.round(store.zoom * 100)}%
-              </button>
-              <button
-                type="button"
-                onClick={() => store.setZoom(store.zoom + 0.15)}
-                aria-label="Zoom in"
-                className="px-2.5 py-1 rounded-full hover:bg-cream-200 cursor-pointer"
-              >
-                +
-              </button>
             </div>
-          </div>
+          )}
         </main>
 
         {/* Mobile tool dock */}
@@ -707,7 +726,7 @@ export function Studio() {
         </div>
 
         {/* Right Inspector */}
-        <aside className="w-full lg:w-[340px] border-t lg:border-t-0 lg:border-l border-sand-300 bg-white p-4 overflow-y-auto max-h-[44vh] lg:max-h-[calc(100dvh-56px)]">
+        <aside className="w-full lg:w-[340px] border-t lg:border-t-0 lg:border-l border-sand-300 bg-white p-4 overflow-y-auto overflow-x-hidden h-[38dvh] sm:h-[40dvh] lg:h-auto lg:max-h-[calc(100dvh-56px)] shrink-0">
           {activeTab === 'looks' && (
             <div className="flex flex-col gap-4">
               <div className="flex items-center justify-between">
@@ -746,13 +765,17 @@ export function Studio() {
                       key={f.id}
                       type="button"
                       onClick={() => applyFilter(f.id)}
-                      className={`p-2.5 rounded-2xl border text-center cursor-pointer transition-colors ${
+                      className={`p-2 rounded-2xl border text-center cursor-pointer transition-all flex flex-col items-center gap-1.5 ${
                         active
                           ? 'bg-blush-200 border-rose-700 text-rose-900 font-semibold'
                           : 'bg-ivory-50 border-sand-300 text-cocoa-900 hover:bg-cream-200'
                       }`}
                     >
-                      <span className="text-[0.8125rem] block">{f.name}</span>
+                      <span
+                        className="w-7 h-7 rounded-full border border-black/10 shrink-0"
+                        style={{ backgroundColor: LOOK_SWATCHES[f.id] ?? '#F7F1ED' }}
+                      />
+                      <span className="text-[0.75rem] block">{f.name}</span>
                     </button>
                   );
                 })}
